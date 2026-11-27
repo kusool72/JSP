@@ -1,6 +1,7 @@
 <!-- 예제 9-3 글쓰기 화면 -->
 <!-- 예제 9-8 완성된 글쓰기/수정 페이지 -->
 <!-- 예제 10-6 DAO를 사용하도록 수정된 글쓰기/수정 페이지 -->
+<!-- 예제 11-5 EL을 사용하여 수정된 글 쓰기 및 수정 페이지 -->
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 
@@ -21,6 +22,10 @@
 		dto = new BoardDao().selectOne(num, false);
 		action = "update.jsp?num=" + num;
 	}
+
+	// DTO 객체와 form의 action을 request에 등록
+	request.setAttribute("msg", dto);
+	request.setAttribute("action", action);
 %>
 
 <!DOCTYPE html>
@@ -35,21 +40,21 @@
 </head>
 <body>
 
-<form action="<%=action%>" method="post">
+<form action="${action}" method="post">
 	<table>
 		<tr>
 			<td>제목</td>
 			<td><input type="text" name="title" maxlength="80"
-				value="<%=dto.getTitle()%>"></td>
+				value="${msg.title}"></td>
 		</tr>
 		<tr>
 			<td>작성자</td>
 			<td><input type="text" name="writer" maxlength="20"
-				value="<%=dto.getWriter()%>"></td>
+				value="${msg.writer}"></td>
 		</tr>
 		<tr>
 			<td>내용</td>
-			<td><textarea name="content" rows="10"><%=dto.getContent()%></textarea></td>
+			<td><textarea name="content" rows="10">${msg.content}</textarea></td>
 		</tr>
 	</table>
 	
